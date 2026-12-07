@@ -14,7 +14,7 @@ const {
   entersState,
 } = require('@discordjs/voice');
 
-const PREFIX = '-';
+const PREFIX = '+';
 const DATA_FILE = path.join(__dirname, 'data.json');
 const HEALTH_CHECK_MS = 20 * 1000; // check every 20 seconds
 
@@ -114,7 +114,7 @@ setInterval(() => {
 // ---------- Events ----------
 client.once('clientReady', () => {
   console.log(`🤖 Online bilang ${client.user.tag}`);
-  client.user.setActivity('-help | 24/7 VC');
+  client.user.setActivity(`${PREFIX}help | 24/7 VC`);
   for (const [guildId, channelId] of Object.entries(saved)) {
     connectToVoice(guildId, channelId);
   }
@@ -136,7 +136,7 @@ client.on('messageCreate', async (message) => {
     if (args[0]) channel = message.guild.channels.cache.get(args[0]) ?? channel;
 
     if (!channel || ![ChannelType.GuildVoice, ChannelType.GuildStageVoice].includes(channel.type)) {
-      return message.reply('❌ Sumali ka muna sa voice channel, o ilagay ang ID: `-join <channelId>`');
+      return message.reply('❌ Sumali ka muna sa voice channel, o ilagay ang ID: `' + PREFIX + 'join <channelId>`');
     }
 
     saved[message.guild.id] = channel.id;
@@ -160,11 +160,11 @@ client.on('messageCreate', async (message) => {
   if (cmd === 'help') {
     return message.reply(
       [
-        '**Commands** (prefix: `-`)',
-        '`-join` – pumasok sa VC mo at mag-stay 24/7',
-        '`-join <channelId>` – pumasok sa specific VC',
-        '`-leave` – umalis at itigil ang 24/7',
-        '`-ping` – check latency',
+        `**Commands** (prefix: \`${PREFIX}\`)`,
+        `\`${PREFIX}join\` – pumasok sa VC mo at mag-stay 24/7`,
+        `\`${PREFIX}join <channelId>\` – pumasok sa specific VC`,
+        `\`${PREFIX}leave\` – umalis at itigil ang 24/7`,
+        `\`${PREFIX}ping\` – check latency`,
       ].join('\n')
     );
   }
